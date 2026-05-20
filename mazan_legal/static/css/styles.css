@@ -1,0 +1,91 @@
+:root{
+  --verde:#9fe7b7;
+  --amarillo:#ffd54f;
+  --rojo:#e57373;
+  --fondo:#f8f9fa;
+  --primario:#0d6efd;
+  --secundario:#20c997;
+  --texto:#1f2937;
+}
+body{
+  background:var(--fondo);
+  color:var(--texto);
+}
+.navbar{
+  background: #eefbf4;
+}
+.navbar-brand{
+  font-weight:700;
+  letter-spacing: .03em;
+}
+.list-group-item.active{
+  background:var(--verde);
+  border-color:var(--verde);
+  color:#1f3d2d;
+}
+.card{
+  border-radius:16px;
+}
+.hero-section{
+  background: linear-gradient(135deg, rgba(13,110,253,0.95), rgba(32,201,151,0.92));
+  min-height: 72vh;
+  position: relative;
+  overflow: hidden;
+}
+.hero-section::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(255,255,255,.18), transparent 35%);
+}
+.hero-section .container{
+  position: relative;
+  z-index: 1;
+}
+.hero-card{
+  border-radius: 24px;
+}
+.feature-card{
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.feature-card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(15,23,42,.08);
+}
+.feature-sm{
+  font-size: .95rem;
+}
+.dashboard-card{
+  border-radius: 24px;
+}
+.activity-list li{
+  padding: .8rem 0;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.activity-list li:last-child{
+  border-bottom: none;
+}
+.role-panel ul.dash-list,
+.role-panel ul.dash-list li{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.role-panel ul.dash-list li{
+  position: relative;
+  padding-left: 1.8rem;
+  margin-bottom: .75rem;
+}
+.role-panel ul.dash-list li::before{
+  content: '\2022';
+  position: absolute;
+  left: 0;
+  color: var(--primario);
+}
+@media (max-width: 767px) {
+  .hero-section{
+    min-height: auto;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}

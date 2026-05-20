@@ -1,0 +1,13 @@
+[Unit]
+Description=Mazan Legal - update and deploy
+After=network.target
+
+[Service]
+Type=oneshot
+User=deployer
+WorkingDirectory=/srv/mazan_legal
+ExecStart=/bin/bash /srv/mazan_legal/scripts/deploy_update.sh /srv/mazan_legal git@github.com:your-org/mazan_legal.git main
+TimeoutStartSec=0
+
+[Install]
+WantedBy=multi-user.target

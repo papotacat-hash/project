@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="py-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
+    <div>
+      <p class="text-uppercase fw-semibold text-info small mb-2">Chatbot</p>
+      <h1 class="h3 mb-2">Asistente legal interno</h1>
+      <p class="text-muted mb-0">Consulta al asistente para dudas rápidas sobre documentos, trámites y procedimientos.</p>
+    </div>
+    <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">Volver al dashboard</a>
+  </div>
+
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title mb-3">Habla con el asistente</h5>
+      <form id="chat-form" class="mb-3">
+        <div class="mb-3">
+          <label for="chat-input" class="form-label">Escribe tu consulta</label>
+          <textarea id="chat-input" class="form-control" rows="4" placeholder="Ej.: ¿Cuál es el estado del expediente 2026-03-122?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar consulta</button>
+      </form>
+      <div id="chat-response" class="rounded-4 p-4 bg-light" style="min-height: 120px; display:none;"></div>
+      <div id="chat-error" class="alert alert-danger mt-3 d-none"></div>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title mb-3">Consejos rápidos</h5>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">Redacta consultas claras y breves para obtener respuestas más rápidas.</li>
+        <li class="list-group-item">Consulta el estado de expedientes por código.</li>
+        <li class="list-group-item">Pide guías sobre trámites y documentos requeridos.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  const chatForm = document.getElementById('chat-form');
+  const chatInput = document.getElementById('chat-input');
+  const chatResponse = document.getElementById('chat-response');
+  const chatError = document.getElementById('chat-error');
+
+  function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+  }
+
+  chatForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    chatResponse.style.display = 'none';
+    chatError.classList.add('d-none');
+
+    const text = chatInput.value.trim();
+    if (!text) return;
+
+    try {
+      const res = await fetch('/api/chat/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': getCookie('csrftoken'),
+        },
+        body: JSON.stringify({ text }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Error en el chatbot');
+      chatResponse.textContent = data.answer || 'Respuesta no disponible';
+      chatResponse.style.display = 'block';
+    } catch (error) {
+      chatError.textContent = error.message;
+      chatError.classList.remove('d-none');
+    }
+  });
+</script>

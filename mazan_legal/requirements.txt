@@ -1,0 +1,14 @@
+Django>=4.2
+djangorestframework
+djangorestframework-simplejwt
+psycopg2-binary
+django-cors-headers
+python-dotenv
+celery
+redis
+Pillow
+pytesseract
+openai
+django-filter
+django-crispy-forms
+pdf2image

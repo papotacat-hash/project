@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero-section text-white py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="display-5 fw-bold mb-3">Gestión documental inteligente para la Asesoría Legal de Mazán</h1>
+        <p class="lead mb-4">Digitaliza expedientes, clasifica documentos automáticamente, supervisa trámites y brinda atención legal con un panel moderno, seguro y diseñado para el sector público.</p>
+        <a href="{% url 'login' %}" class="btn btn-warning btn-lg me-2">Iniciar sesión</a>
+        <a href="#benefits" class="btn btn-outline-light btn-lg">Ver beneficios</a>
+      </div>
+      <div class="col-lg-6 text-center">
+        <div class="hero-card p-4 shadow-lg rounded-4 bg-white text-dark">
+          <h2 class="h4 mb-3">Portal de Asesoría Legal</h2>
+          <p>Consulta trámites, revisa estados y obtén orientación automática desde cualquier dispositivo.</p>
+          <div class="row g-2 mt-4">
+            <div class="col-6">
+              <div class="feature-sm p-3 rounded-3 bg-success text-white">Expedientes + seguimiento</div>
+            </div>
+            <div class="col-6">
+              <div class="feature-sm p-3 rounded-3 bg-warning text-dark">Chatbot asistente inteligente</div>
+            </div>
+            <div class="col-6">
+              <div class="feature-sm p-3 rounded-3 bg-light text-dark">Carga rápida de documentos</div>
+            </div>
+            <div class="col-6">
+              <div class="feature-sm p-3 rounded-3 bg-danger text-white">Alertas y notificaciones</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="benefits" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Funciones clave</h2>
+      <p class="text-muted">Todo lo que necesita el Área de Asesoría Legal en un solo sistema.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card feature-card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <span class="badge rounded-pill bg-success mb-3">Expedientes</span>
+            <h5 class="card-title">Gestión documental</h5>
+            <p class="card-text">Registro, clasificación y seguimiento de expedientes con estados inteligentes y trazabilidad completa.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card feature-card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <span class="badge rounded-pill bg-warning mb-3 text-dark">IA</span>
+            <h5 class="card-title">Chatbot integrado</h5>
+            <p class="card-text">Asistencia automatizada para usuarios y consultas frecuentes con historial guardado.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card feature-card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <span class="badge rounded-pill bg-danger mb-3">Seguridad</span>
+            <h5 class="card-title">Control de acceso</h5>
+            <p class="card-text">Roles, permisos, autenticación segura y protección contra vulnerabilidades comunes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light py-5">
+  <div class="container">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-6">
+        <h3 class="fw-bold">Un panel para equipos internos y administrativos</h3>
+        <p class="text-muted">Panel especializado con métricas, reportes y herramientas de gestión de documentos para el equipo legal y administrativo.</p>
+        <div class="row g-3">
+          <div class="col-12">
+            <div class="p-3 border rounded-3">Dashboard administrativo para seguimiento en tiempo real.</div>
+          </div>
+          <div class="col-12">
+            <div class="p-3 border rounded-3">Generación de reportes PDF/Excel y auditoría del sistema.</div>
+          </div>
+          <div class="col-12">
+            <div class="p-3 border rounded-3">Clasificación y revisión legal con registro completo de cambios.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&w=800&q=80" alt="Legal support" class="img-fluid rounded-4 shadow-sm" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Cómo te ayuda el sistema</h2>
+      <p class="text-muted">Un flujo claro para avanzar desde la recepción de documentos hasta la resolución final.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">1. Registro rápido</h5>
+            <p class="card-text">Sube documentos y crea expedientes con datos básicos en segundos.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">2. Seguimiento inteligente</h5>
+            <p class="card-text">Monitorea estados, fechas de vencimiento y observaciones desde un solo lugar.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">3. Respuesta efectiva</h5>
+            <p class="card-text">Genera informes, envía notificaciones y gestiona acciones legales con transparencia.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold">Empodera a tu área legal</h2>
+    <p class="text-muted mb-4">Una plataforma moderna pensada para la Municipalidad Distrital de Mazán.</p>
+    <a href="{% url 'login' %}" class="btn btn-success btn-lg">Empieza ahora</a>
+  </div>
+</section>
+{% endblock %}
